@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "lAzI — Voice Study Companion",
+  "version": "0.1.0",
+  "description": "Ask questions about any lecture video by voice. lAzI pauses the video, answers aloud, and saves timestamped notes.",
+  "permissions": ["storage", "activeTab", "sidePanel"],
+  "host_permissions": ["http://localhost:8787/*", "http://127.0.0.1:8787/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "lAzI"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "commands": {
+    "toggle-assistant": {
+      "suggested_key": {
+        "default": "Alt+Space"
+      },
+      "description": "Ask lAzI about the current video (push-to-talk)"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

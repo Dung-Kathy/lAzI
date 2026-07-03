@@ -1,0 +1,23 @@
+{
+  "name": "lazi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "lAzI — voice-integrated AI study companion for lecture videos",
+  "workspaces": [
+    "shared",
+    "backend",
+    "extension"
+  ],
+  "scripts": {
+    "predev": "node scripts/free-dev-ports.mjs",
+    "dev": "concurrently -k -n backend,frontend -c blue,magenta \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w extension",
+    "build": "npm run build -w extension",
+    "build:extension": "npm run build -w extension",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w extension"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
